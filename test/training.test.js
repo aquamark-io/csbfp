@@ -156,7 +156,7 @@ test('modules open in order; completing them leads to the completion page and on
   await amy.req('/portal/training/conduct/complete', {}); // repeat: no second email
   await wait(60);
   assert.equal(fake.tables.csbfp_email_messages.filter(m => m.template_key === 'training_completed').length, 1);
-  { const t = (await amy.req('/portal/dashboard')).text; assert.ok((t.match(/class="dbox on"/g) || []).length >= 2, 'completed modules are checked'); assert.match(t, /href="\/portal\/assessment">Assessment</); }
+  { const t = (await amy.req('/portal/dashboard')).text; assert.ok((t.match(/class="dbox on"/g) || []).length >= 2, 'completed modules are checked'); assert.match(t, /href="\/portal\/assessment">CSBFP Assessment</); }
 });
 
 test('the assessment starts directly (no separate acknowledgment; the professional standards cover it)', async () => {
