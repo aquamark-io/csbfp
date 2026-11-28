@@ -924,7 +924,3 @@ h2[id], [id].anchor { scroll-margin-top: 120px; }
   .bill-actions .button{justify-content:center;text-align:center}
   .bill-table th:nth-child(2),.bill-table td:nth-child(2){display:none}
 }
-
-/* Dashboard: logo blue line over the logo gold line across the top of the summary panel */
-.dpanel { border-top: 0; overflow: hidden; }
-.dpanel::before { content: ""; display: block; height: 10px; background: linear-gradient(var(--navy) 0 6px, var(--gold) 6px 10px); }
