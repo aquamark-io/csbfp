@@ -1,7 +1,6 @@
 <%- include('../partials/head') %>
 <p class="backlink"><a href="/portal/dashboard">← Dashboard</a></p>
 <h1 class="visually-hidden"><%= mod.title %></h1>
-<% if (mod.completed) { %><p class="notice-ok" role="status">You completed this module. You can review it at any time.</p><% } %>
 <% if (video) { %>
 <div class="video"><iframe src="<%= video %>" title="<%= mod.title %> video" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <% } %>
@@ -20,7 +19,6 @@
 </div>
 <div class="module-footer" data-deck-end>
   <% if (mod.completed) { %>
-    <p class="notice-ok">You completed this module.</p>
     <div class="actions">
       <% if (prev) { %><a class="button secondary" href="/portal/training/<%= prev.stable_key %>">← <%= prev.title %></a><% } %>
       <% if (next) { %><a class="button" href="/portal/dashboard">Back to Dashboard</a><% } else { %><a class="button" href="/portal/assessment">Go to the Assessment</a><% } %>
