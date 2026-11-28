@@ -12,6 +12,8 @@
   const linkOpened = Boolean(screening && screening.link_opened_at);
   const checkSubmitted = Boolean(screening && !['not_started', 'awaiting_authorization'].includes(screening.status));
 
+  const qCount = train.settings ? train.settings.question_count : 0;
+  const qNeeded = train.settings ? Math.ceil(train.settings.pass_percent * qCount / 100) : 0;
   const firstOpen = train.modules.find(m => m.unlocked && !m.completed);
   const trainHref = firstOpen ? `/portal/training/${firstOpen.stable_key}` : '/portal/assessment';
   // Every step, in order. `hint` explains a locked step; `desc` is shown when it's the next step.
@@ -23,7 +25,7 @@
     { done: train.allComplete, label: 'Training modules', href: appDone ? trainHref : null, hint: 'After application', desc: 'Five short modules. Your progress is saved as you go.',
       state: `${modulesDone} of ${train.modules.length} modules`, doneState: `${modulesDone} of ${train.modules.length} modules`, cta: modulesDone ? 'Continue' : 'Start' },
     { done: passed, label: 'Assessment', href: train.allComplete ? '/portal/assessment' : null, hint: 'After training', doneState: 'Passed',
-      desc: '20 multiple-choice questions. You need 16 correct to pass.' },
+      desc: `${qCount} multiple-choice questions. You need ${qNeeded} correct to pass.` },
     { done: paid, label: `Annual fee (${program.annualFee})`, href: passed && !paid ? '/portal/checkout' : null, hint: 'After assessment',
       desc: 'Pay by card, or enter your Employer ID if your employer is paying.', cta: 'Pay' },
     { done: screeningEnabled && screening && screening.status === 'approved', label: 'Background check',
@@ -114,11 +116,22 @@
         <td><% if (open) { %><a href="/portal/training/<%= m.stable_key %>"><%= m.title %></a><% } else { %><%= m.title %><% } %></td>
         <td class="dcheck"><span class="dbox<%= m.completed ? ' on' : '' %>" role="img" aria-label="<%= m.completed ? 'Complete' : 'Not complete' %>"><% if (m.completed) { %><%- include('../partials/check') %><% } %></span></td></tr>
     <% }) %>
-      <tr class="<%= !(appDone && train.allComplete) ? 'is-locked' : '' %>"><td><%= train.modules.length + 1 %></td>
-        <td><% if (appDone && train.allComplete) { %><a href="/portal/assessment">Assessment</a><% } else { %>Assessment<% } %></td>
-        <% const passedA = train.assessment && train.assessment.passed; %><td class="dcheck"><span class="dbox<%= passedA ? ' on' : '' %>" role="img" aria-label="<%= passedA ? 'Passed' : 'Not complete' %>"><% if (passedA) { %><%- include('../partials/check') %><% } %></span></td></tr>
     </tbody>
   </table>
   <% } %>
 </section>
+
+<% if (train.modules.length) { const aOpen = appDone && train.allComplete; %>
+<section class="dtrain dassess">
+  <h2>Assessment</h2>
+  <table class="dtable dtable-plain">
+    <tbody>
+      <tr class="<%= !aOpen && !passed ? 'is-locked' : '' %>">
+        <td><% if (aOpen) { %><a href="/portal/assessment">CSBFP Assessment</a><% } else { %>CSBFP Assessment<% } %>
+          <span class="dsub"><%= qCount %> multiple-choice questions. <%= qNeeded %> correct to pass.<% if (!aOpen && !passed) { %> Opens after training.<% } %></span></td>
+        <td class="dcheck"><span class="dbox<%= passed ? ' on' : '' %>" role="img" aria-label="<%= passed ? 'Passed' : 'Not complete' %>"><% if (passed) { %><%- include('../partials/check') %><% } %></span></td></tr>
+    </tbody>
+  </table>
+</section>
+<% } %>
 <%- include('../partials/foot') %>

@@ -864,6 +864,11 @@ h2[id], [id].anchor { scroll-margin-top: 120px; }
 .dtable td:first-child, .dtable th:first-child { width: 32px; color: var(--muted); }
 .dtable th:last-child, .dtable td:last-child { padding-right: 0; white-space: nowrap; }
 .dtable .is-locked td { color: var(--muted); }
+.dassess { margin-top: 40px; }
+.dtable-plain td:first-child { width: auto; color: inherit; }
+.dtable-plain tr:first-child td { border-top: 1px solid var(--line); }
+.dtable-plain .is-locked td { color: var(--muted); }
+.dsub { display: block; margin-top: 2px; font-size: 0.85rem; color: var(--muted); }
 @media (max-width: 760px) {
   .drows > div { grid-template-columns: 1fr; padding: 14px 18px; }
   .dpanel-foot { padding: 12px 18px; }
