@@ -9,7 +9,13 @@
   <% } %>
   <div class="next-step">
     <p class="next-step-label">Next step</p>
-    <p>Pay the annual fee, then complete your background check.</p>
+    <p><%= ({
+      pending: 'Pay the annual fee, then complete your background check.',
+      pending_screening: 'Complete your background check.',
+      under_review: 'Your application is under review. We\'ll email you when a decision is made.',
+      not_approved: 'Your application was not approved. See your dashboard for details.',
+      active: 'You are already certified. Nothing else is needed.',
+    })[regStatus] || 'See your dashboard for the status of your certification.' %></p>
     <div class="actions"><a class="button" href="/portal/dashboard">Go to Your Dashboard</a></div>
   </div>
 <% } else { %>
