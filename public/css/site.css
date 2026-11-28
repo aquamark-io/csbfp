@@ -925,6 +925,6 @@ h2[id], [id].anchor { scroll-margin-top: 120px; }
   .bill-table th:nth-child(2),.bill-table td:nth-child(2){display:none}
 }
 
-/* Dashboard: a lighter blue line over a gold line across the top of the summary panel */
+/* Dashboard: logo blue line over the logo gold line across the top of the summary panel */
 .dpanel { border-top: 0; overflow: hidden; }
-.dpanel::before { content: ""; display: block; height: 10px; background: linear-gradient(#3a64b8 0 6px, var(--gold) 6px 10px); }
+.dpanel::before { content: ""; display: block; height: 10px; background: linear-gradient(var(--navy) 0 6px, var(--gold) 6px 10px); }
