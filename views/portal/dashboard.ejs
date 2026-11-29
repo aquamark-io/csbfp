@@ -72,7 +72,6 @@
 <%
   const statusLabel = { active: 'Certified', inactive: 'Inactive', expired: 'Expired', suspended: 'Suspended', revoked: 'Revoked',
     pending_screening: 'Background check', under_review: 'Under review', not_approved: 'Not approved' }[reg.status] || 'In progress';
-  const statusTone = reg.status === 'active' ? 'ok' : ['suspended', 'revoked', 'not_approved', 'inactive', 'expired'].includes(reg.status) ? 'warn' : 'info';
   const name = [registrant.legal_first_name, registrant.legal_last_name].filter(Boolean).join(' ');
   const nextMod = appDone ? train.modules.find(m => m.unlocked && !m.completed) : null;
 %>
@@ -84,7 +83,6 @@
 <section class="dpanel">
   <div class="dpanel-head">
     <div class="dpanel-who"><span class="dpanel-kicker">Certification Dashboard</span><span class="dpanel-name"><%= name || 'Name not added yet' %></span></div>
-    <span class="dbadge<%= statusTone === 'warn' ? ' dbadge-warn' : '' %>"><%= statusLabel %></span>
   </div>
   <dl class="drows">
 <%
