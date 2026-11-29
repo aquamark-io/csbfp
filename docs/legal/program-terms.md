@@ -16,7 +16,7 @@ By creating an account, submitting an application, or participating in the Progr
 
 Applicants must be at least 18 years old and provide accurate, complete information.
 
-Certification is available to individuals working in, or seeking to enter, the small business finance industry as a broker or lender. Current employment is not required.
+Certification is available to individuals working in, or seeking to enter, the small business finance industry as a broker or provider. Current employment is not required.
 
 The Program reserves the right to verify applicant information, assess eligibility, and deny applications that do not meet its requirements, subject to applicable law.
 
@@ -31,7 +31,7 @@ Applicants must:
 5. Pay the applicable certification fee.
 6. Complete a one-time background screening and eligibility review.
 
-The assessment currently consists of 20 multiple-choice questions, with a minimum passing score of 80%. Applicants may attempt the assessment up to 10 times, with a 60-minute waiting period between attempts.
+The assessment currently consists of 25 multiple-choice questions, with a minimum passing score of 80%. Applicants may attempt the assessment up to 5 times.
 
 Successful completion of training and assessment does not guarantee certification. Certification is issued only after all applicable requirements have been satisfied and the application is approved.
 
