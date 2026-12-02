@@ -51,7 +51,8 @@ Training modules, assessment questions and legal documents live in the database,
 ## Daily job
 
 Runs inside the web service once per Pacific day after 6 AM: 30-day renewal reminders, expiry, payment-method reminders,
-admin daily summary, housekeeping. `DISABLE_DAILY_JOB=true` turns it off.
+admin daily summary, housekeeping. The summary goes to everyone in `ADMIN_EMAILS` plus `REPORT_EMAILS`
+(comma-separated; report only, with no admin access, alerts or pre-launch sign-in). `DISABLE_DAILY_JOB=true` turns it off.
 
 ## Open decisions (not built; do not assume)
 

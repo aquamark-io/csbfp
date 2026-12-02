@@ -8,7 +8,7 @@ Object.assign(process.env, {
   NODE_ENV: 'test', SITE_URL: 'https://csbfp-certification.org', SUPABASE_URL: 'http://fake.local', SUPABASE_SERVICE_KEY: 'fake',
   JWT_SECRET: 'e'.repeat(40), FIELD_ENCRYPTION_KEY: 'test-encryption-key-that-is-long-enough-1234',
   FIELD_HASH_KEY: 'test-hash-key-that-is-long-enough-and-different', PRE_LAUNCH: 'true', ADMIN_EMAILS: 'boss@example.com',
-  PREVIEW_EMAILS: 'boss@example.com,ann@example.com', POSTMARK_SERVER_TOKEN: '', STRIPE_SECRET_KEY: 'sk_test_fake',
+  PREVIEW_EMAILS: 'boss@example.com,ann@example.com', REPORT_EMAILS: 'board@example.com, BOSS@example.com', POSTMARK_SERVER_TOKEN: '', STRIPE_SECRET_KEY: 'sk_test_fake',
 });
 
 const { createFake } = require('./fake-supabase');
@@ -94,15 +94,17 @@ test('daily job: reminders, expiry, payment reminders; running again sends nothi
   assert.equal(mails('gus@example.com', 'payment_method_reminder').length, 1);
 
   const summary = mails('boss@example.com', 'admin_daily_summary');
-  assert.equal(summary.length, 1, 'one daily summary to the admin');
+  assert.equal(summary.length, 1, 'one daily summary to the admin, even though also on REPORT_EMAILS');
   assert.match(summary[0], /Certified: \d+/);
-  assert.equal(r1.admin_summary.sent, 1);
+  assert.equal(mails('board@example.com', 'admin_daily_summary').length, 1, 'REPORT_EMAILS get the summary');
+  assert.equal(r1.admin_summary.sent, 2);
 
   await jobs.runTasks(new Date());
   assert.equal(mails('rita@example.com').length, 1);
   assert.equal(mails('ed@example.com').length, 1);
   assert.equal(mails('gus@example.com').length, 1);
   assert.equal(mails('boss@example.com', 'admin_daily_summary').length, 1, 'summary not sent twice on the same day');
+  assert.equal(mails('board@example.com', 'admin_daily_summary').length, 1);
 });
 
 test('daily job: an overdue auto-renewal is re-checked with Stripe (failed -> Inactive)', async () => {
