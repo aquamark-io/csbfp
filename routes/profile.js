@@ -38,7 +38,7 @@ const router = express.Router();
 router.use(requireRegistrant);
 
 const isUuid = s => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s || '');
-const saved = (res, path) => res.redirect(303, `${path}?saved=1`);
+const saved = (res, path) => res.redirect(303, path);
 const refresh = async id => must(await db().from('csbfp_registrants').select('*').eq('id', id).single(), 'Reload registrant');
 
 // Name and date of birth appear on (or identify) the public registration, so they lock once it's no longer pending.
@@ -67,7 +67,7 @@ router.get('/dashboard', async (req, res, next) => {
     const sc = progress.registration && progress.registration.id ? await screening.forRegistration(progress.registration.id) : null;
     const { data: job } = await db().from('csbfp_employment_relationships').select('company_name')
       .eq('registrant_id', req.registrant.id).eq('is_current', true).order('created_at', { ascending: false }).limit(1).maybeSingle();
-    res.render('portal/dashboard', { pageTitle: 'Certification Dashboard', progress, flagged, train, screening: sc, saved: req.query.saved === '1',
+    res.render('portal/dashboard', { pageTitle: 'Certification Dashboard', progress, flagged, train, screening: sc,
       employer: job ? job.company_name : null, phone: v.fmtPhone(req.registrant.phone_e164) });
   } catch (err) { next(err); }
 });
@@ -89,7 +89,7 @@ router.get('/personal', async (req, res, next) => {
   try {
     const firstTime = !personalDone(req.registrant);
     res.render('portal/personal', { pageTitle: firstTime ? 'Before You Get Started' : 'Personal Information', firstTime, values: personalValues(req.registrant), errors: {},
-      locked: await identityLocked(req.registrant.id), saved: req.query.saved === '1' });
+      locked: await identityLocked(req.registrant.id) });
   } catch (err) { next(err); }
 });
 
@@ -103,7 +103,7 @@ router.post('/personal', async (req, res, next) => {
     const { errors, data } = v.validatePersonal(body);
     if (Object.keys(errors).length) {
       const firstTime = !personalDone(r);
-      return res.status(422).render('portal/personal', { pageTitle: firstTime ? 'Before You Get Started' : 'Personal Information', firstTime, values: { ...req.body, ...(locked ? personalValues(r) : {}) }, errors, locked, saved: false });
+      return res.status(422).render('portal/personal', { pageTitle: firstTime ? 'Before You Get Started' : 'Personal Information', firstTime, values: { ...req.body, ...(locked ? personalValues(r) : {}) }, errors, locked });
     }
     const update = {
       phone_e164: data.phone_e164, zip5: data.zip5, industry_start_month: data.industry_start_month,
@@ -136,7 +136,7 @@ router.get('/employment', async (req, res, next) => {
       .order('start_month', { ascending: false }), 'Relationships')
       .map(r => ({ ...r, title: r.job_title_other || titleLabel.get(r.job_title_id) || '',
         role: v.PRIMARY_ROLES[r.primary_role] || '', companyType: v.COMPANY_TYPE_LABELS[r.company_type] || '' }));
-    res.render('portal/employment', { pageTitle: 'Employment', rels, saved: req.query.saved === '1', error: null });
+    res.render('portal/employment', { pageTitle: 'Employment', rels, error: null });
   } catch (err) { next(err); }
 });
 
@@ -234,7 +234,7 @@ router.get('/products', async (req, res, next) => {
       products: must(mine, 'My products').map(p => String(p.product_id)),
       products_other: req.registrant.products_other || '',
     };
-    res.render('portal/products', { pageTitle: 'Financing Products', products, values, errors: {}, saved: req.query.saved === '1' });
+    res.render('portal/products', { pageTitle: 'Financing Products', products, values, errors: {} });
   } catch (err) { next(err); }
 });
 
@@ -244,7 +244,7 @@ router.post('/products', async (req, res, next) => {
     const { errors, data } = v.validateProducts(req.body, new Map(products.map(p => [p.id, p.label])));
     if (Object.keys(errors).length) {
       const asArr = x => (Array.isArray(x) ? x : x ? [x] : []);
-      return res.status(422).render('portal/products', { pageTitle: 'Financing Products', products, errors, saved: false,
+      return res.status(422).render('portal/products', { pageTitle: 'Financing Products', products, errors,
         values: { products: asArr(req.body.products) } });
     }
     const id = req.registrant.id;

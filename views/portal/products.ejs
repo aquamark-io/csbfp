@@ -1,7 +1,6 @@
 <%- include('../partials/head') %>
 <%- include('../partials/portal-nav') %>
 <h1>Financing Products</h1>
-<% if (saved) { %><p class="notice-ok" role="status">Saved.</p><% } %>
 <% if (Object.keys(errors).length) { %><p class="alert" role="alert">Please correct the highlighted fields.</p><% } %>
 
 <form method="post" action="/portal/products" novalidate>

@@ -7,7 +7,6 @@
 <%- include('../partials/portal-nav') %>
 <h1>Personal Information</h1>
 <% } %>
-<% if (saved) { %><p class="notice-ok" role="status">Saved.</p><% } %>
 <% if (Object.keys(errors).length) { %><p class="alert" role="alert">Please correct the highlighted fields.</p><% } %>
 <form method="post" action="/portal/personal" novalidate>
   <% if (locked) { %>

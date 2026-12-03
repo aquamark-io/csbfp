@@ -162,7 +162,7 @@ test('full journey: sign up, verify email, complete every form', async () => {
   assert.equal(j2.industry_start_month, '2019-03-01');
   assert.ok(j2.dob_enc.startsWith('v1:') && !j2.dob_enc.includes('1990'), 'DOB stored encrypted');
   assert.ok(j2.dob_hash && !JSON.stringify(fake.tables.csbfp_events).includes('1990'), 'DOB never in the activity log');
-  const pv = await b.req('/portal/personal?saved=1');
+  const pv = await b.req('/portal/personal');
   assert.match(pv.text, /value="1990-05-17"/, 'DOB shown back to its owner');
 
   // Employment

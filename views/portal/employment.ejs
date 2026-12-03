@@ -1,7 +1,6 @@
 <%- include('../partials/head') %>
 <%- include('../partials/portal-nav') %>
 <h1>Employment</h1>
-<% if (saved) { %><p class="notice-ok" role="status">Saved.</p><% } %>
 <% const fmtMonth = d => d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : ''; %>
 <% const arrangement = { remote: 'Remote', hybrid: 'Hybrid', on_site: 'On-site' };
    const relType = { employee: 'Employee', contractor_1099: 'Independent contractor', self_employed: 'Self-employed' }; %>
