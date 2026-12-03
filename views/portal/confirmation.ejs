@@ -3,8 +3,8 @@
 <% const d = x => x ? new Date(x).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) : '—';
    const name = [r.legal_first_name, r.legal_last_name].filter(Boolean).join(' ');
    const valid = registration.status === 'active' && !registration.is_demo; %>
-<% if (registration.is_demo) { %><p class="demo-banner">DEMO / NOT SCREENED: this preview record is not a valid CSBFP certification.</p><% } %>
 <article class="certificate" aria-label="Certificate">
+  <% if (registration.is_demo) { %><p class="demo-banner">DEMO / NOT SCREENED: this preview record is not a valid CSBFP certification.</p><% } %>
   <div class="cert-frame">
     <% if (!valid && !registration.is_demo) { %><p class="cert-invalid">Status: <%= statusLabel(registration.status) %>. This certificate is not currently valid.</p><% } %>
     <img class="cert-logo" src="/img/csbfp-logo.png?v=<%= assetV %>" alt="Certified SBFP" width="126" height="65">
