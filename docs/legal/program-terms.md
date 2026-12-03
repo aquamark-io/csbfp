@@ -39,7 +39,7 @@ Successful completion of training and assessment does not guarantee certificatio
 
 Applicants must complete a one-time background screening through Checkr or another authorized screening provider.
 
-Convictions involving financial crimes or fraud within the preceding seven years may affect eligibility. The Program may consider the nature, seriousness, timing, and relevance of information identified during screening, subject to applicable law.
+Convictions involving financial crimes, fraud or violent crimes within the preceding seven years may affect eligibility. The Program may consider the nature, seriousness, timing, and relevance of information identified during screening, subject to applicable law.
 
 Applicants will receive any legally required disclosures, authorizations, notices, and opportunities to review or dispute inaccurate information.
 
