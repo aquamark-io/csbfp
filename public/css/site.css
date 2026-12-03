@@ -857,7 +857,10 @@ h2[id], [id].anchor { scroll-margin-top: 120px; }
 .drows > .drow-go { background: #fff8e6; border-bottom-color: #f3e2b3; }
 .drow-go dt { color: #7a5a00; font-weight: 700; }
 .drow-go dd > span { font-weight: 600; }
-.drow-go dd { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+.drow-go dd { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; }
+/* The button stays on the right; a long step name wraps instead of pushing it below */
+.drow-go dd > span { flex: 1 1 auto; min-width: 0; }
+.drow-go dd > .button { flex: none; }
 .dpanel-foot { margin: 0; padding: 14px 24px; background: var(--soft); }
 .dpill { display: inline-block; }
 .dcheck-h, .dcheck { text-align: center !important; width: 90px; }
