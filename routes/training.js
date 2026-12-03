@@ -96,8 +96,8 @@ router.post('/training/:key/complete', async (req, res, next) => {
       await logEvent({ registrantId: req.registrant.id, event: 'module_completed', actor: 'registrant', detail: { module: mod.stable_key, curriculum: state.curriculum.label }, ip: req.ip });
     }
     const nextMod = state.modules[idx + 1];
-    // Back to the training list to choose the next module (a clear break between modules).
-    if (nextMod) return res.redirect(303, `/portal/dashboard?done=${encodeURIComponent(mod.stable_key)}`);
+    // Straight on to the next module (it unlocks as soon as this one is complete).
+    if (nextMod) return res.redirect(303, `/portal/training/${encodeURIComponent(nextMod.stable_key)}`);
 
     // That was the last one.
     const fresh = await training.stateFor(req.registrant.id);

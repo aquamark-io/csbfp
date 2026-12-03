@@ -147,8 +147,9 @@ test('modules open in order; completing them leads to the completion page and on
   assert.match(r.text, /class="goal"/);
   assert.match(r.text, /callout-remember/);
   r = await amy.req('/portal/training/intro/complete', {});
-  assert.equal(r.location, '/portal/dashboard?done=intro', 'back to the dashboard after each module');
-  assert.doesNotMatch((await amy.req(r.location)).text, /You completed Intro/);
+  assert.equal(r.location, '/portal/training/conduct', 'straight on to the next module');
+  assert.equal((await amy.req(r.location)).status, 200, 'the next module is open');
+  assert.match((await amy.req('/portal/training/intro')).text, /href="\/portal\/training\/conduct"[^>]*>Next Module/, 'a finished module links to the next one');
   assert.doesNotMatch((await amy.req('/portal/training/intro')).text, /You completed this module/);
   r = await amy.req('/portal/training/conduct/complete', {});
   assert.equal(r.location, '/portal/training/complete');
