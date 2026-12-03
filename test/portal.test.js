@@ -149,6 +149,7 @@ test('full journey: sign up, verify email, complete every form', async () => {
   assert.match(first.text, /<h1>Before You Get Started<\/h1>/);
   assert.match(first.text, />Continue<\/button>/);
   assert.doesNotMatch(first.text, /← Dashboard/);
+  assert.doesNotMatch(first.text, />Dashboard<\/a>/, 'no Dashboard menu item before first-time setup is done');
 
   // Personal: under 18 is refused.
   let p = await b.req('/portal/personal', { legal_first_name: 'Jane', legal_last_name: 'Smith', dob: '2015-01-01', zip5: '94105', phone: '(415) 555-1212', industry_start_month: '3', industry_start_year: '2019' });
@@ -205,6 +206,8 @@ test('full journey: sign up, verify email, complete every form', async () => {
   const pp = await b.req('/portal/personal');
   assert.match(pp.text, /href="\/portal\/dashboard">← Dashboard</);
   assert.doesNotMatch(d.text, /← Dashboard/);
+  assert.doesNotMatch(d.text, />Dashboard<\/a>/, 'the dashboard does not list itself in the menu');
+  assert.match(pp.text, /<a href="\/portal\/dashboard">Dashboard<\/a>/, 'Dashboard in the menu on other pages');
   assert.match(d.text, /href="\/portal\/account">Account Settings</);
   assert.match(d.text, /action="\/portal\/logout"/);
 
