@@ -97,6 +97,11 @@ test('daily job: reminders, expiry, payment reminders; running again sends nothi
   assert.equal(summary.length, 1, 'one daily summary to the admin, even though also on REPORT_EMAILS');
   assert.match(summary[0], /Certified: \d+/);
   assert.doesNotMatch(summary[0], /Open admin/, 'no admin button in the summary');
+  assert.match(summary[0], /Sent to CSBFP administrators from csbfp-certification\.org\./, 'admin footer');
+  assert.doesNotMatch(summary[0], /government license/, 'no disclaimer in the footer');
+  const reminder = mails('rita@example.com', 'renewal_reminder')[0];
+  assert.match(reminder, /Questions\? Reply to this email or write to support@csbfp-certification\.org\./, 'help footer');
+  assert.doesNotMatch(reminder, /government license/);
   assert.equal(mails('board@example.com', 'admin_daily_summary').length, 1, 'REPORT_EMAILS get the summary');
   assert.equal(r1.admin_summary.sent, 2);
 
