@@ -49,8 +49,9 @@ function createFakeStripe() {
       retrieve: async (sid, opts = {}) => expandSub(s.subscriptions[sid], opts.expand || []),
       update: async (sid, p) => {
         const sub = s.subscriptions[sid];
-        const { trial_end: trialEnd, proration_behavior: _pb, ...rest } = p;
+        const { trial_end: trialEnd, proration_behavior: _pb, metadata, ...rest } = p;
         Object.assign(sub, rest);
+        if (metadata) sub.metadata = { ...sub.metadata, ...metadata }; // Stripe merges metadata keys
         if (trialEnd) { sub.status = 'trialing'; sub.trial_end = trialEnd; sub.items.data[0].current_period_end = trialEnd; }
         return { ...sub };
       },

@@ -302,6 +302,11 @@ test('not approved, then an appeal and reconsideration', async () => {
   assert.equal(reg.status, 'pending_screening');
   await act(r.id, { action: 'not_approve', reason: 'Disqualifying fraud conviction confirmed by reviewer', evidence_ref: 'CASE-2001' });
   assert.equal(regOf('bo@example.com').reg.status, 'not_approved');
+  // The next renewal charge is stopped (no "renewal canceled" email on top of the decision email).
+  const subOf = () => Object.values(fs.state.subscriptions).find(x => x.metadata && x.metadata.registration_id === reg.id);
+  assert.equal(subOf().cancel_at_period_end, true, 'no renewal charge for a denied application');
+  assert.equal(subOf().metadata.renewal_stopped, 'not_approved');
+  assert.equal(sent.filter(m => m.includes('to=bo@example.com') && m.includes('template=auto_renewal_canceled')).length, 0);
   assert.match((await browser().req('/verify?number=CSBFP-00000000')).text, /No certification was found/);
   await admin.req(`/admin/registrants/${r.id}/appeals`, { kind: 'dispute', subject: 'screening', statement: 'The record belongs to someone else.' });
   const appeal = fake.tables.csbfp_appeals.find(a => a.registrant_id === r.id);
@@ -312,6 +317,12 @@ test('not approved, then an appeal and reconsideration', async () => {
   assert.equal(fake.tables.csbfp_appeals.find(a => a.id === appeal.id).decided_by != null, true);
   await act(r.id, { action: 'send_to_review', reason: 'Reconsideration after dispute' });
   assert.equal(regOf('bo@example.com').reg.status, 'under_review');
+  // Approved on reconsideration: automatic renewal is turned back on.
+  const res = await admin.req(`/admin/registrants/${r.id}/screening`, { status: 'approved', reason: 'Record belongs to someone else; no disqualifying records' });
+  assert.match(msgOf(res), /Certification CSBFP-\d{8} issued/);
+  assert.equal(regOf('bo@example.com').reg.status, 'active');
+  assert.equal(subOf().cancel_at_period_end, false, 'renewal resumes after approval');
+  assert.equal(subOf().metadata.renewal_stopped, '');
 });
 
 test('only an admin can make adverse or reviewer decisions (database rules)', async () => {
