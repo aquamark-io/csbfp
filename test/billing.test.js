@@ -270,6 +270,29 @@ test('if the subscription ends while Inactive, they rejoin through checkout and 
   assert.equal(Object.keys(fs.state.customers).length, 1, 'same Stripe customer');
 });
 
+test('a renewal still unpaid 30 days after the renewal date lapses: invoice voided, billing stopped, expired', async () => {
+  const jobs = require('../lib/jobs');
+  const { reg: before } = regOf('pat@example.com');
+  assert.equal(before.status, 'active');
+  const sub = Object.values(fs.state.subscriptions).find(x => ['active', 'trialing'].includes(x.status) && x.metadata.registration_id === before.id);
+  const inv = fs.renew(sub.id, { paid: false });
+  await webhook('invoice.payment_failed', inv);
+  assert.equal(regOf('pat@example.com').reg.status, 'inactive');
+  // 29 days past the renewal date: still waiting for payment.
+  regOf('pat@example.com').reg.expires_at = new Date(Date.now() - 29 * 864e5).toISOString();
+  await jobs.runTasks(new Date());
+  assert.equal(regOf('pat@example.com').reg.status, 'inactive');
+  assert.equal(fs.state.invoices[inv.id].status, 'open');
+  // 31 days: lapsed.
+  regOf('pat@example.com').reg.expires_at = new Date(Date.now() - 31 * 864e5).toISOString();
+  const r = await jobs.runTasks(new Date());
+  assert.equal(r.lapse_unpaid.lapsed, 1);
+  assert.equal(regOf('pat@example.com').reg.status, 'expired');
+  assert.equal(fs.state.invoices[inv.id].status, 'void', 'no further attempts on the old invoice');
+  assert.equal(fs.state.subscriptions[sub.id].status, 'canceled', 'no renewal next year');
+  assert.equal((await jobs.runTasks(new Date())).lapse_unpaid.lapsed, 0, 'once only');
+});
+
 test('an open duplicate flag or an admin hold blocks payment', async () => {
   const b = await signUp('flag@example.com', '4155550404');
   makeReady('flag@example.com');

@@ -57,7 +57,10 @@ function createFakeStripe() {
       },
       cancel: async sid => { Object.assign(s.subscriptions[sid], { status: 'canceled', canceled_at: now(), ended_at: now() }); return { ...s.subscriptions[sid] }; },
     },
-    invoices: { retrieve: async iid => ({ ...s.invoices[iid] }) },
+    invoices: {
+      retrieve: async iid => ({ ...s.invoices[iid] }),
+      voidInvoice: async iid => { Object.assign(s.invoices[iid], { status: 'void' }); return { ...s.invoices[iid] }; },
+    },
     invoicePayments: {
       list: async ({ payment }) => ({ data: Object.values(s.invoices).filter(i => i._pi === payment.payment_intent).map(i => ({ invoice: i.id })) }),
     },
