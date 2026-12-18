@@ -4,7 +4,7 @@
 <% if (msg) { %><p class="notice-ok" role="status"><%= msg %></p><% } %>
 <% const d = x => x ? new Date(x).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) : '—'; %>
 <% if (registration.status === 'inactive') { %>
-  <p class="alert">Your renewal payment didn't go through, so your certification is <strong>Inactive</strong>. Pay now to reactivate it.</p>
+  <p class="alert">Your renewal payment didn't go through, so your certification is <strong>Inactive</strong>. Pay now to reactivate it. If it isn't paid by <strong><%= d(registration.expires_at && new Date(Date.parse(registration.expires_at) + 30 * 864e5)) %></strong>, automatic renewal ends and your certification expires.</p>
   <div class="actions">
     <a class="button" href="/portal/billing/pay">Pay <%= fee %> Now</a>
     <% if (registration.stripe_customer_id) { %><form method="post" action="/portal/billing/manage" class="inline-form"><button class="button secondary" type="submit">Update Payment Method</button></form><% } %>

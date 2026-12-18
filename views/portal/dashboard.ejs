@@ -60,7 +60,7 @@
   // What the "Next step" card says.
   const mail = `<a href="mailto:${program.supportEmail}">${program.supportEmail}</a>`;
   let card = null;
-  if (reg.status === 'inactive') card = { band: 'Action needed', title: 'Renewal payment due', text: 'Your renewal payment didn\'t go through, so your certification is Inactive. Pay now to reactivate it.', href: '/portal/billing', cta: 'Pay Now' };
+  if (reg.status === 'inactive') card = { band: 'Action needed', title: 'Renewal payment due', text: 'Your renewal payment didn\'t go through, so your certification is Inactive. Pay within 30 days of your renewal date to reactivate it, or it expires.', href: '/portal/billing', cta: 'Pay Now' };
   else if (reg.status === 'expired') card = { band: 'Action needed', title: 'Your certification has expired', text: 'Renew it to make it active again with the same number.', href: '/portal/checkout', cta: 'Renew' };
   else if (reg.status === 'suspended') card = { band: 'Certification suspended', title: 'Suspended pending review', html: `To respond or ask about the process, contact ${mail}.` };
   else if (reg.status === 'revoked') card = { band: 'Certification revoked', title: 'Your certification has been revoked', html: `To ask about the appeal process, contact ${mail}.` };

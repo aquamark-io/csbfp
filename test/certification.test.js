@@ -264,12 +264,16 @@ test('suspend needs a reason and evidence; public lookup shows Suspended without
   assert.equal(h.evidence_ref, 'CASE-1001');
   assert.equal(h.actor_type, 'admin');
   assert.match(h.effective_at, /^2026-12-01/);
+  const sub = Object.values(fs.state.subscriptions).find(x => x.metadata.registration_id === reg.id);
+  assert.equal(sub.cancel_at_period_end, true, 'no renewal charge while suspended');
+  assert.equal(sub.metadata.renewal_stopped, 'suspended');
+  assert.ok(!sent.some(m => m.includes('auto_renewal_canceled')), 'no "renewal canceled" email for a suspension');
   const v = await ann.req(`/verify?number=${reg.registration_number}`);
   assert.match(v.text, /Suspended/);
   assert.doesNotMatch(v.text, /misrepresentation|CASE-1001/);
 });
 
-test('a renewal payment while suspended extends the date but does not lift the suspension', async () => {
+test('a late renewal payment event while suspended extends the date but does not lift the suspension', async () => {
   const sub = Object.values(fs.state.subscriptions).find(s => s.metadata.registration_id === regOf('ann@example.com').reg.id);
   const inv = fs.renew(sub.id, { paid: true });
   await webhook('invoice.paid', inv);
@@ -280,6 +284,9 @@ test('reinstate returns to Certified; revoke needs REVOKE, stops renewal, and is
   const { r } = regOf('ann@example.com');
   await act(r.id, { action: 'reinstate', reason: 'Complaint not substantiated' });
   assert.equal(regOf('ann@example.com').reg.status, 'active');
+  const live = Object.values(fs.state.subscriptions).find(x => x.metadata.registration_id === regOf('ann@example.com').reg.id);
+  assert.equal(live.cancel_at_period_end, false, 'renewal resumes on reinstatement');
+  assert.equal(live.metadata.renewal_stopped, '');
   let res = await act(r.id, { action: 'revoke', reason: 'Fraud finding', evidence_ref: 'CASE-1002' });
   assert.match(msgOf(res), /Type REVOKE/);
   res = await act(r.id, { action: 'revoke', reason: 'Fraud finding', evidence_ref: 'CASE-1002', confirm: 'REVOKE' });
